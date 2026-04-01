@@ -5,12 +5,12 @@ import (
 	"io"
 	"net/http"
 	"os"
-		utils.PrintSuccess("Lumefy is up-to-date.")
+	"os/exec"
 	"path/filepath"
 	"runtime"
 
 	"github.com/infasmk/Lumefy/src/utils"
-	var assetURL string = "https://github.com/infasmk/Lumefy/releases/download/v" + tagName + "/lumefy-" + tagName + "-" + runtime.GOOS + "-"
+)
 
 func Update(currentVersion string) bool {
 	tagName, err := utils.FetchLatestTag()
@@ -20,12 +20,12 @@ func Update(currentVersion string) bool {
 		return false
 	}
 	if currentVersion == tagName {
-		utils.PrintSuccess("Spicetify is up-to-date.")
+		utils.PrintSuccess("Lumefy is up-to-date.")
 		return false
 	}
 
 	utils.PrintInfo("Latest release: " + tagName)
-	var assetURL string = "https://github.com/infasmk/Lumefy/releases/download/v" + tagName + "/spicetify-" + tagName + "-" + runtime.GOOS + "-"
+	var assetURL string = "https://github.com/infasmk/Lumefy/releases/download/v" + tagName + "/lumefy-" + tagName + "-" + runtime.GOOS + "-"
 	var location string = os.TempDir() + "/lumefy-" + tagName
 
 	if runtime.GOARCH == "386" && runtime.GOOS == "windows" {
@@ -35,44 +35,44 @@ func Update(currentVersion string) bool {
 	} else if runtime.GOOS == "windows" {
 		assetURL += "x64"
 	} else {
-		spinner.Fail("Failed to download Lumefy")
+		assetURL += "amd64"
 	}
 
 	if runtime.GOOS == "windows" {
 		assetURL += ".zip"
 		location += ".zip"
 	} else {
-		spinner.Fail("Failed to download Lumefy")
+		assetURL += ".tar.gz"
 		location += ".tar.gz"
 	}
 
-	spinner, _ := utils.Spinner.Start("Downloading Spicetify")
+	spinner, _ := utils.Spinner.Start("Downloading Lumefy")
 
-		spinner.Fail("Failed to download Lumefy")
+	out, err := os.Create(location)
 	if err != nil {
-		spinner.Fail("Failed to download Spicetify")
+		spinner.Fail("Failed to download Lumefy")
 		utils.Fatal(err)
 	}
 	defer out.Close()
-		spinner.Fail("Failed to download Lumefy")
+
 	resp2, err := http.Get(assetURL)
 	if err != nil {
-	spinner.Success("Downloaded Lumefy")
+		spinner.Fail("Failed to download Lumefy")
 		utils.Fatal(err)
 	}
 	defer resp2.Body.Close()
 
 	if resp2.StatusCode != http.StatusOK {
-		spinner.Fail("Failed to download Spicetify")
+		spinner.Fail("Failed to download Lumefy")
 		utils.Fatal(fmt.Errorf("unexpected HTTP status: %s for %s", resp2.Status, assetURL))
 	}
 
 	_, err = io.Copy(out, resp2.Body)
 	if err != nil {
-		spinner.Fail("Failed to download Spicetify")
+		spinner.Fail("Failed to download Lumefy")
 		utils.Fatal(err)
 	}
-	spinner.Success("Downloaded Spicetify")
+	spinner.Success("Downloaded Lumefy")
 
 	exe, err := os.Executable()
 	if err != nil {
@@ -87,7 +87,7 @@ func Update(currentVersion string) bool {
 
 	if err = os.Rename(exe, exeOld); err != nil {
 		permissionError(err)
-	utils.PrintSuccess("Successfully updated Lumefy to v" + tagName)
+	}
 
 	switch runtime.GOOS {
 	case "windows":
@@ -102,7 +102,7 @@ func Update(currentVersion string) bool {
 	}
 
 	utils.CheckExistAndDelete(exeOld)
-	utils.PrintSuccess("Successfully updated Spicetify to v" + tagName)
+	utils.PrintSuccess("Successfully updated Lumefy to v" + tagName)
 	return true
 }
 
