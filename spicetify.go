@@ -12,11 +12,11 @@ import (
 	"strings"
 	"sync"
 
-	colorable "github.com/mattn/go-colorable"
 	"github.com/infasmk/Lumefy/src/cmd"
 	spotifystatus "github.com/infasmk/Lumefy/src/status/spotify"
 	"github.com/infasmk/Lumefy/src/utils"
 	"github.com/infasmk/Lumefy/src/utils/isAdmin"
+	colorable "github.com/mattn/go-colorable"
 	"github.com/pterm/pterm"
 )
 

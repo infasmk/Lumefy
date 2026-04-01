@@ -3,8 +3,8 @@ package cmd
 import (
 	"path/filepath"
 
-	"github.com/infasmk/Lumefy/src/utils"
 	"github.com/go-ini/ini"
+	"github.com/infasmk/Lumefy/src/utils"
 	"github.com/pterm/pterm"
 )
 
