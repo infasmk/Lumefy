@@ -3,9 +3,9 @@ package cmd
 import (
 	"path/filepath"
 
+	"github.com/infasmk/Lumefy/src/utils"
 	"github.com/go-ini/ini"
 	"github.com/pterm/pterm"
-	"github.com/infasmk/Lumefy/src/utils"
 )
 
 // EditColor changes one or multiple colors' values
