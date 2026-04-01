@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 # Copyright 2022 khanhas.
-# Copyright 2023-present Spicetify contributors.
+# Copyright 2023-present Lumefy contributors.
 # Edited from project Denoland install script (https://github.com/denoland/deno_install)
 
 set -e
@@ -25,7 +25,7 @@ is_root() {
 
 if ! is_root && [ "${override_root:-0}" -eq 0 ]; then
     echo "The script was ran under sudo or as root. The script will now exit"
-    echo "If you hadn't intended to do this, please execute the script without root access to avoid problems with spicetify"
+    echo "If you hadn't intended to do this, please execute the script without root access to avoid problems with Lumefy"
     echo "To override this behavior, pass the '--root' parameter to this script"
     exit
 fi
@@ -52,7 +52,7 @@ command -v tar >/dev/null || { log "tar isn't installed!" >&2; exit 1; }
 command -v grep >/dev/null || { log "grep isn't installed!" >&2; exit 1; }
 
 # download uri
-releases_uri=https://github.com/spicetify/cli/releases
+releases_uri=https://github.com/infasmk/Lumefy/releases
 if [ -z "$tag" ]; then
     tag=$(curl -LsH 'Accept: application/json' $releases_uri/latest)
     tag=${tag%\,\"update_url*}
@@ -64,12 +64,12 @@ tag=${tag#v}
 
 log "FETCHING Version $tag"
 
-download_uri=$releases_uri/download/v$tag/spicetify-$tag-$target.tar.gz
+download_uri=$releases_uri/download/v$tag/lumefy-$tag-$target.tar.gz
 
 # locations
-spicetify_install="$HOME/.spicetify"
-exe="$spicetify_install/spicetify"
-tar="$spicetify_install/spicetify.tar.gz"
+spicetify_install="$HOME/.lumefy"
+exe="$spicetify_install/lumefy"
+tar="$spicetify_install/lumefy.tar.gz"
 
 # installing
 [ ! -d "$spicetify_install" ] && log "CREATING $spicetify_install" && mkdir -p "$spicetify_install"
@@ -122,7 +122,7 @@ check() {
             echo "${2:-$path}" >> "$shellrc"
             export PATH="$spicetify_install:$PATH"
         else
-            log "spicetify path already set in $shellrc, continuing..."
+            log "lumefy path already set in $shellrc, continuing..."
         fi
     else
         notfound
@@ -140,14 +140,14 @@ case $SHELL in
 esac
 
 echo
-log "spicetify v$tag was installed successfully to $spicetify_install"
-log "Run 'spicetify --help' to get started"
+log "lumefy v$tag was installed successfully to $spicetify_install"
+log "Run 'lumefy --help' to get started"
 
-echo "Do you want to install spicetify Marketplace? (Y/n)"
+echo "Do you want to install Lumefy Marketplace? (Y/n)"
 read -r choice < /dev/tty
 if [ "$choice" = "N" ] || [ "$choice" = "n" ]; then
-    echo "spicetify Marketplace installation aborted"
+    echo "Lumefy Marketplace installation aborted"
     exit 0
 fi
-echo "Starting the spicetify Marketplace installation script.."
-curl -fsSL "https://raw.githubusercontent.com/spicetify/spicetify-marketplace/main/resources/install.sh" | sh
+echo "Starting the Lumefy Marketplace installation script.."
+curl -fsSL "https://raw.githubusercontent.com/infasmk/Lumefy-marketplace/main/resources/install.sh" | sh

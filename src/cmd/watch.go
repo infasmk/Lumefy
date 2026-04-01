@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	spotifystatus "github.com/spicetify/cli/src/status/spotify"
-	"github.com/spicetify/cli/src/utils"
+	spotifystatus "github.com/infasmk/Lumefy/src/status/spotify"
+	"github.com/infasmk/Lumefy/src/utils"
 )
 
 var (

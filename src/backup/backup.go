@@ -4,7 +4,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/spicetify/cli/src/utils"
+	"github.com/infasmk/Lumefy/src/utils"
 )
 
 // Start backing up Spotify Apps folder to backupPath

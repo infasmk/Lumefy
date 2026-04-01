@@ -15,7 +15,7 @@ import (
 	"strings"
 
 	"github.com/pterm/pterm"
-	"github.com/spicetify/cli/src/utils"
+	"github.com/infasmk/Lumefy/src/utils"
 )
 
 // Flag enables/disables preprocesses to be applied
@@ -1141,7 +1141,7 @@ func FetchLatestTagMatchingVersion(version string) (string, error) {
 	if version == "Dev" {
 		return "Dev", nil
 	}
-	res, err := http.Get("https://api.github.com/repos/spicetify/cli/releases")
+	res, err := http.Get("https://api.github.com/repos/infasmk/Lumefy/releases")
 	if err != nil {
 		return "", err
 	}

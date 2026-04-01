@@ -1,4 +1,4 @@
-module github.com/spicetify/cli
+module github.com/infasmk/Lumefy
 
 go 1.24.2
 

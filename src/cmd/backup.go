@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"os"
 
-	spotifystatus "github.com/spicetify/cli/src/status/spotify"
+	spotifystatus "github.com/infasmk/Lumefy/src/status/spotify"
 
-	"github.com/spicetify/cli/src/backup"
-	"github.com/spicetify/cli/src/preprocess"
-	backupstatus "github.com/spicetify/cli/src/status/backup"
-	"github.com/spicetify/cli/src/utils"
+	"github.com/infasmk/Lumefy/src/backup"
+	"github.com/infasmk/Lumefy/src/preprocess"
+	backupstatus "github.com/infasmk/Lumefy/src/status/backup"
+	"github.com/infasmk/Lumefy/src/utils"
 )
 
 // Backup stores original apps packages, extracts them and preprocesses extracted apps' assets

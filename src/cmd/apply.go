@@ -7,10 +7,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/spicetify/cli/src/apply"
-	backupstatus "github.com/spicetify/cli/src/status/backup"
-	spotifystatus "github.com/spicetify/cli/src/status/spotify"
-	"github.com/spicetify/cli/src/utils"
+	"github.com/infasmk/Lumefy/src/apply"
+	backupstatus "github.com/infasmk/Lumefy/src/status/backup"
+	spotifystatus "github.com/infasmk/Lumefy/src/status/spotify"
+	"github.com/infasmk/Lumefy/src/utils"
 )
 
 // Apply .

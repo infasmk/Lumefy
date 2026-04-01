@@ -5,7 +5,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/spicetify/cli/src/utils"
+	"github.com/infasmk/Lumefy/src/utils"
 )
 
 type status struct {

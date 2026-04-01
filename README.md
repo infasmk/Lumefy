@@ -1,33 +1,41 @@
-<h3 align="center"><a href="https://spicetify.app/"><img src="https://i.imgur.com/iwcLITQ.png" width="600px"></a></h3>
-<p align="center">
-  <a href="https://goreportcard.com/report/github.com/spicetify/cli"><img src="https://goreportcard.com/badge/github.com/spicetify/cli"></a>
-  <a href="https://github.com/spicetify/cli/releases/latest"><img src="https://img.shields.io/github/release/spicetify/cli/all.svg?colorB=97CA00&label=latest%20version"></a>
-  <a href="https://github.com/spicetify/cli/releases"><img src="https://img.shields.io/github/downloads/spicetify/cli/total.svg?colorB=97CA00&label=total%20downloads"></a>
-  <a href="https://discord.gg/VnevqPp2Rr"><img src="https://img.shields.io/discord/842219447716151306?label=chat&logo=discord&logoColor=discord"></a>
-</p>
+# Lumefy
 
----
+Lumefy is a command-line tool to customize the Spotify desktop client.
 
-Command-line tool to customize the official Spotify client.
-Supports Windows, MacOS and Linux.
+## Features
 
-<img src=".github/assets/logo.png" alt="img" align="right" width="560px" height="400px">
+- Change colors across the user interface
+- Inject custom CSS
+- Inject extensions to add or modify client behavior
+- Inject custom apps
+- Apply and manage theme assets
 
-### Features
+## Installation
 
-- Change colors across the User Interface
-- Inject CSS for advanced customization
-- Inject Extensions to extend functionalities, manipulate UI and control player
-- Inject Custom Apps
-- Make yourself in control of the Spotify client
+### Windows (PowerShell)
 
-### Links
+```powershell
+iwr -useb https://raw.githubusercontent.com/infasmk/Lumefy/main/install.ps1 | iex
+```
 
-- [Installation](https://spicetify.app/docs/getting-started)
-- [Basic Usage](https://spicetify.app/docs/getting-started#basic-usage)
+### macOS / Linux
 
----
+```bash
+curl -fsSL https://raw.githubusercontent.com/infasmk/Lumefy/main/install.sh | sh
+```
 
-### Code Signing Policy
+## Basic Usage
 
-Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org/).
+```bash
+lumefy --help
+```
+
+## Development
+
+- Build on Windows: `go build -o lumefy.exe`
+- Build on macOS/Linux: `go build -o lumefy`
+
+## Repository
+
+- Main repository: https://github.com/infasmk/Lumefy
+- Issues: https://github.com/infasmk/Lumefy/issues
