@@ -85,9 +85,19 @@ function Get-Spicetify {
     }
     else {
       Write-Host -Object 'Fetching the latest Lumefy version...' -NoNewline
-      $latestRelease = Invoke-RestMethod -Uri 'https://api.github.com/repos/infasmk/Lumefy/releases/latest'
-      $targetVersion = $latestRelease.tag_name -replace 'v', ''
-      Write-Success
+      try {
+        $latestRelease = Invoke-RestMethod -Uri 'https://api.github.com/repos/infasmk/Lumefy/releases/latest' -ErrorAction Stop
+        $targetVersion = $latestRelease.tag_name -replace 'v', ''
+        Write-Success
+      }
+      catch {
+        Write-Unsuccess
+        Write-Warning -Message 'No published Lumefy release was found on GitHub.'
+        Write-Host -Object 'Publish a release first, then rerun this installer.'
+        Write-Host -Object 'Releases page: https://github.com/infasmk/Lumefy/releases'
+        Pause
+        exit
+      }
     }
     $archivePath = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "lumefy.zip")
   }
